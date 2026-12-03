@@ -5,8 +5,11 @@ main {
     padding: 0 3rem;
 }
 .contact {
+    margin-bottom: 1rem;
     padding: 1rem;
+    max-width: 25rem;
     border: 1px #444 solid;
+    border-radius: 8px;
 }
 h2 {
     margin-bottom: 1rem;
@@ -23,3 +26,12 @@ textarea {
     width: 220px;
 }
 
+button {
+    padding: 4px 8px;
+    box-sizing: border-box;
+    min-width: 120px;
+}
+
+img {
+    width: 250px;
+}
