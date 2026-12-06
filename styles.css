@@ -1,5 +1,8 @@
 :root {
     --primary-text-color: #333;
+    --primary-bg: #f8fbff;
+    --border-color: #ccc;
+    --badge-color: #a8590f;
 }
 * {
     margin: 0;
@@ -7,9 +10,16 @@
     box-sizing: border-box;
     font-family: Roboto, sans-serif;
 }
+a {
+    outline: none;
+}
+img {
+    display: block;
+    max-width: 100%;
+}
 header {
     padding: 0.5rem 3rem;
-    background-color: #eee;
+    background-color: var(--primary-bg);
 }
 nav {
     display: flex;
@@ -45,6 +55,89 @@ nav {
 main {
     padding: 0 3rem;
 }
+section {
+    padding: 2rem 0;
+}
+
+/* Project Card */
+.project-card {
+    padding: 2rem;
+    max-width: 30rem;
+    display: grid;
+    grid-template-rows: auto auto 1fr auto;
+    gap: 1rem;
+    background-color: var(--primary-bg);
+    border: 1px var(--border-color) solid;
+    border-radius: 8px;
+    transition: box-shadow 0.3s ease;
+}
+.project-card-image,
+.project-card-badge-container {
+    grid-area: 1 / 1;
+}
+.project-card-image {
+    width: 100%;
+    display: block;
+}
+.project-card:hover {
+    box-shadow: 2px 2px 16px rgba(0, 0, 0, 0.2);
+}
+@media (min-width: 600px) {
+    .project-card {
+        padding: 2rem 3rem;
+    }
+}
+.project-card-badge-container {
+    margin-bottom: 0.75rem;
+    align-self: end;
+    justify-self: end;
+    height: 1.25rem;
+    border-top: 0.625rem solid var(--badge-color);
+    border-bottom: 0.625rem solid var(--badge-color);
+    border-left: 0.625rem solid var(--badge-color);
+    border-right: 0.625rem solid transparent;
+    transform: translateX(1rem);
+}
+.project-card-badge {
+    padding-right: 0.75rem;
+    background-color: var(--badge-color);
+    font-size: 0.75rem;
+    line-height: 1;
+    color: #fff;
+    transform: translateY(-50%);
+}
+.project-card-title {
+    margin-bottom: 0;
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+.project-card-description {
+    margin-bottom: 0;
+    font-size: 1rem;
+}
+.project-card-link {
+    padding: 0.25rem 0.75rem;
+    justify-self: start;
+    display: inline-block;
+    border: solid 1px var(--border-color);
+    border-radius: 4px;
+    text-decoration: none;
+    color: var(--primary-text-color);
+    font-size: 0.875rem;
+    background-color: #efefef;
+    transition: background-color 0.3s ease;
+}
+@media (min-width: 600px) {
+    .project-card-link {
+        font-size: 1rem;
+    }
+}
+.project-card-link:hover {
+    background-color: #ddd;
+}
+
+/* Contact form */
+
 .contact {
     margin-bottom: 1rem;
     padding: 1rem;
@@ -71,8 +164,4 @@ button {
     padding: 4px 8px;
     box-sizing: border-box;
     min-width: 120px;
-}
-
-img {
-    width: 250px;
 }
