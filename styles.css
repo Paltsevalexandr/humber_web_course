@@ -1,5 +1,46 @@
+:root {
+    --primary-text-color: #333;
+}
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Roboto, sans-serif;
+}
 header {
-    padding: 0 3rem;
+    padding: 0.5rem 3rem;
+    background-color: #eee;
+}
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 3rem;
+}
+.logo-link {
+    display: block;
+    height: 50px;
+    width: 50px;
+    min-width: 50px;
+}
+.logo {
+    height: 100%;
+    width: 100%;
+}
+.menu {
+    display: flex;
+    flex-wrap: wrap;
+    list-style: none;
+}
+.menu-link {
+    padding: 0.25rem 0.75rem;
+    display: block;
+    text-decoration: none;
+    color: var(--primary-text-color);
+    transition: background-color 0.3s ease;
+}
+.menu-link:hover {
+    background-color: #ddd;
 }
 main {
     padding: 0 3rem;
