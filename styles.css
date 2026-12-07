@@ -33,12 +33,6 @@ button,
     transition: background-color 0.3s ease;
     cursor: pointer;
 }
-@media (min-width: 600px) {
-    button:hover,
-    .btn-link:hover {
-        font-size: 1rem;
-    }
-}
 button:hover,
 .btn-link:hover {
     background-color: #ddd;
