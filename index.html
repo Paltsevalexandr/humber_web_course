@@ -35,7 +35,7 @@
             </nav>
         </header>
         <main>
-            <section class="about">
+            <section>
                 <article class="project-card">
                     <img class="project-card-image" src="image.jpg" alt="TODO" />
                     <div class="project-card-badge-container">
@@ -49,29 +49,35 @@
                         is built using HTML, CSS, and JavaScript. It features a responsive design, a
                         contact form, and links to the developer's GitHub profile.
                     </p>
-                    <a class="project-card-link" href="#">
+                    <a class="project-card-link btn-link" href="#">
                         View Project
                     </a>
                 </article>
             </section>
-            <section class="contact">
+            <section>
                 <h2>Contact me</h2>
                 <form action="#">
                     <label for="name"> Name </label>
                     <input type="text" id="name" required />
                     <label for="email"> Email </label>
                     <input type="email" id="email" required />
-                    <label for="message"> Message </label>
+                    <label for="subject">Subject</label>
+                    <select id="subject" required>
+                        <option value="">Select a subject</option>
+                        <option value="question">Question</option>
+                        <option value="feedback">Feedback</option>
+                        <option value="collaboration">Collaboration</option>
+                    </select>
+                    <label for="message">Message</label>
                     <textarea
                         id="message"
                         minlength="10"
                         placeholder="Add your message"
                         required
                     ></textarea>
-                    <button type="submit">Submit</button>
+                    <button class="form-button" type="submit">Submit</button>
                 </form>
             </section>
-            <img src="image.jpg" alt="a grey cat with big eyes" />
         </main>
     </body>
 </html>
