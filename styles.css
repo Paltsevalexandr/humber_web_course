@@ -5,6 +5,7 @@
     --border-color: #ccc;
     --badge-color-web: #a8590f;
     --badge-color-react: #0f89a8;
+    --badge-color-angular: #a80f0f;
 }
 * {
     margin: 0;
@@ -130,7 +131,6 @@ section:nth-child(even) {
 }
 .project-card-image {
     width: 100%;
-    display: block;
 }
 .project-card:hover {
     box-shadow: 2px 2px 16px rgba(0, 0, 0, 0.2);
@@ -166,6 +166,14 @@ section:nth-child(even) {
 }
 .project-card-badge-container__react .project-card-badge {
     background-color: var(--badge-color-react);
+}
+.project-card-badge-container__angular {
+    border-top-color: var(--badge-color-angular);
+    border-bottom-color: var(--badge-color-angular);
+    border-left-color: var(--badge-color-angular);
+}
+.project-card-badge-container__angular .project-card-badge {
+    background-color: var(--badge-color-angular);
 }
 .project-card-title {
     margin-bottom: 0;
