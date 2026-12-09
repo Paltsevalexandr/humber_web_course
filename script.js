@@ -45,103 +45,126 @@ const projectsData = [
     },
 ];
 
-const projectsContainer = document.querySelector('.projects');
-projectsData.forEach((project) => {
-    const projectCard = createProjectCard(project);
-    if (projectCard) {
-        projectsContainer.appendChild(projectCard);
-    } else {
-        console.log('Error');
-    }
-});
+renderProjectCards(projectsData);
+addSearchListener();
 
-function createProjectCard(project) {
-    const { title, type, img, description, href } = project;
-    if (!title || !type || !img || !description || !href) {
-        return null;
-    }
-
-    const imgElement = createElement('img', {
-        classList: 'project-card-image',
-        attrs: {
-            src: img,
-            alt: `The preview of the project ${project.title}`,
-        },
-    });
-    const badge = createElement('div', {
-        classList: [
-            'project-card-badge-container',
-            getBadgeClass(type),
-        ],
-        content: createElement('h3', {
-            classList: 'project-card-badge',
-            content: capitalizeBadge(type),
-        }),
-    });
-    const titleElement = createElement('h2', {
-        content: title,
-        classList: 'project-card-title',
-    });
-    const descriptionElement = createElement('p', {
-        content: description,
-        classList: 'project-card-description',
-    });
-    const anchor = createElement('a', {
-        content: 'View Project',
-        classList: ['project-card-link', 'btn-link'],
-        attrs: { href },
-    });
-
-    const projectCard = createElement('article', {
-        content: [imgElement, badge, titleElement, descriptionElement, anchor],
-        classList: 'project-card',
-    });
-
-    return projectCard;
-
-    function capitalizeBadge(badge) {
-        let words = badge.split('_');
-        words = words.map((word) => capitalize(word));
-        return words.join(' ');
-    }
-    function getBadgeClass(projectType) {
-        switch (projectType) {
-            case 'react':
-                return 'project-card-badge-container__react';
-            case 'angular':
-                return 'project-card-badge-container__angular';
-            case 'web_design':
-            default:
-                return '';
-        }
+function addSearchListener() {
+    const searchInput = document.querySelector('#search-input');
+    if (searchInput) {
+        searchInput.addEventListener('input', (e) => {
+            const query = e.target.value;
+            renderProjectCards(
+                projectsData.filter((project) =>
+                    project?.title.toLowerCase().includes(query.toLowerCase()) || project?.description.toLowerCase().includes(query.toLowerCase())
+                )
+            );
+        });
     }
 }
 
-function createElement(tag, { content, classList, attrs } = {}) {
-    if (!tag || typeof tag !== 'string') {
-        return null;
+function renderProjectCards(projectsData) {
+    const projectsContainer = document.querySelector('.projects');
+    if(!projectsContainer) {
+        return;
     }
-    const element = document.createElement(tag);
-    if (content) {
-        if (Array.isArray(content)) {
-            element.append(...content);
+    projectsContainer.innerHTML = "";
+    if(!projectsData.length) {
+        projectsContainer.append(createElement('p', {content: "There are no project found"}));
+    }
+    projectsData.forEach((project) => {
+        const projectCard = createProjectCard(project);
+        if (projectCard) {
+            projectsContainer.appendChild(projectCard);
         } else {
-            element.append(content);
+            console.log('Error');
+        }
+    });
+
+    function createProjectCard(project) {
+        const { title, type, img, description, href } = project;
+        if (!title || !type || !img || !description || !href) {
+            return null;
+        }
+
+        const imgElement = createElement('img', {
+            classList: 'project-card-image',
+            attrs: {
+                src: img,
+                alt: `The preview of the project ${project.title}`,
+            },
+        });
+        const badge = createElement('div', {
+            classList: ['project-card-badge-container', getBadgeClass(type)],
+            content: createElement('h3', {
+                classList: 'project-card-badge',
+                content: capitalizeBadge(type),
+            }),
+        });
+        const titleElement = createElement('h2', {
+            content: title,
+            classList: 'project-card-title',
+        });
+        const descriptionElement = createElement('p', {
+            content: description,
+            classList: 'project-card-description',
+        });
+        const anchor = createElement('a', {
+            content: 'View Project',
+            classList: ['project-card-link', 'btn-link'],
+            attrs: { href },
+        });
+
+        const projectCard = createElement('article', {
+            content: [imgElement, badge, titleElement, descriptionElement, anchor],
+            classList: 'project-card',
+        });
+
+        return projectCard;
+
+        function capitalizeBadge(badge) {
+            let words = badge.split('_');
+            words = words.map((word) => capitalize(word));
+            return words.join(' ');
+        }
+        function getBadgeClass(projectType) {
+            switch (projectType) {
+                case 'react':
+                    return 'project-card-badge-container__react';
+                case 'angular':
+                    return 'project-card-badge-container__angular';
+                case 'web_design':
+                default:
+                    return '';
+            }
         }
     }
-    if (classList) {
-        if (Array.isArray(classList)) {
-            element.classList.add(...classList.filter((classItem) => !!classItem));
-        } else if (typeof classList === 'string') {
-            element.classList.add(classList);
+
+    function createElement(tag, { content, classList, attrs } = {}) {
+        if (!tag || typeof tag !== 'string') {
+            return null;
         }
-    }
-    if (attrs) {
-        for (key in attrs) {
-            element[key] = attrs[key];
+        const element = document.createElement(tag);
+        if (content) {
+            if (Array.isArray(content)) {
+                element.append(...content);
+            } else {
+                element.append(content);
+            }
         }
+        if (classList) {
+            if (Array.isArray(classList)) {
+                element.classList.add(...classList.filter((classItem) => !!classItem));
+            } else if (typeof classList === 'string') {
+                element.classList.add(classList);
+            }
+        }
+        if (attrs) {
+            for (key in attrs) {
+                element[key] = attrs[key];
+            }
+        }
+        return element;
     }
-    return element;
 }
 
 function capitalize(text) {

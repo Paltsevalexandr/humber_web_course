@@ -42,6 +42,24 @@ img {
     display: block;
     max-width: 100%;
 }
+input,
+select,
+textarea {
+    margin-bottom: 0.75rem;
+    padding: 0.125rem 0.25rem;
+    height: 30px;
+    width: 220px;
+    border-radius: 4px;
+    border: 1px solid var(--border-color);
+}
+
+input:focus,
+select:focus,
+textarea:focus,
+button:focus {
+    border: 2px solid var(--badge-color-web);
+    outline: none;
+}
 header {
     padding: 0.5rem 2rem;
     background-color: var(--primary-bg);
@@ -86,13 +104,16 @@ nav {
 
 section {
     padding: 2rem;
-
+}
+.search {
+    padding: 2rem 2rem 0;
 }
 @media (min-width: 600px) {
     section {
         padding: 3rem;
     }
 }
+.search,
 section:nth-child(even) {
     background-color: var(--secondary-bg);
 }
@@ -101,7 +122,19 @@ section:nth-child(even) {
     max-width: 80rem;
     margin: 0 auto;
 }
-
+.section-title {
+    margin-bottom: 1.5rem;
+    font-size: 2rem;
+}
+/* Projects Search */
+.search-input-container {
+    position: relative;
+    display: flex;
+    justify-content: flex-end;
+}
+.search-input {
+    margin-bottom: 0;
+}
 /* Projects */
 .projects {
     display: grid;
@@ -189,7 +222,7 @@ section:nth-child(even) {
 .contact-form-title {
     margin-bottom: 1rem;
 }
-form {
+.contact-form {
     padding: 1rem;
     max-width: 25rem;
     display: flex;
@@ -199,23 +232,6 @@ form {
     border: 1px var(--border-color) solid;
     border-radius: 8px;
 }
-label {
+.contact-form label {
     margin-bottom: 0.25rem;
-}
-input,
-select,
-textarea {
-    margin-bottom: 0.75rem;
-    height: 30px;
-    width: 220px;
-    border-radius: 4px;
-    border: 1px solid var(--border-color);
-}
-
-input:focus,
-select:focus,
-textarea:focus,
-button:focus {
-    border: 2px solid var(--badge-color-web);
-    outline: none;
 }
