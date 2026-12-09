@@ -1,5 +1,14 @@
 const projectsData = [
     {
+        title: 'Landing Page',
+        type: 'web_design',
+        img: 'image.jpg',
+        description: `This is a landing page to display developer's skills and projects. The
+        page is built using HTML, CSS, and JavaScript. It features a responsive
+        design, a contact form, and links to the developer's GitHub profile.`,
+        href: '#',
+    },
+    {
         title: 'React Application',
         type: 'react',
         img: 'cat.jpg',
@@ -7,12 +16,42 @@ const projectsData = [
         contact form, and links to the developer's GitHub profile.`,
         href: '#',
     },
+    {
+        title: 'React Application 2',
+        type: 'react',
+        img: 'image2.jpg',
+        description: `This is a portfolio app built with React to showcase developer's projects.
+        It uses reusable components and hooks, features a responsive layout, a project
+        filter, and links to the developer's GitHub profile.`,
+        href: '#',
+    },
+    {
+        title: 'Angular Application',
+        type: 'angular',
+        img: 'image3.jpg',
+        description: `This is a single-page application built with Angular to present developer's
+        skills and experience. It features modular components, client-side routing,
+        a contact form, and links to the developer's GitHub profile.`,
+        href: '#',
+    },
+    {
+        title: 'Angular Application 2',
+        type: 'angular',
+        img: 'image4.jpg',
+        description: `This is an Angular dashboard that lists developer's projects with search and
+        sorting. It is built with TypeScript, has a responsive design, and includes
+        links to the developer's GitHub profile.`,
+        href: '#',
+    },
 ];
+
 const projectsContainer = document.querySelector('.projects');
 projectsData.forEach((project) => {
     const projectCard = createProjectCard(project);
     if (projectCard) {
         projectsContainer.appendChild(projectCard);
+    } else {
+        console.log('Error');
     }
 });
 
@@ -32,7 +71,7 @@ function createProjectCard(project) {
     const badge = createElement('div', {
         classList: [
             'project-card-badge-container',
-            type === 'react' ? 'project-card-badge-container__react' : '',
+            getBadgeClass(type),
         ],
         content: createElement('h3', {
             classList: 'project-card-badge',
@@ -65,24 +104,34 @@ function createProjectCard(project) {
         words = words.map((word) => capitalize(word));
         return words.join(' ');
     }
+    function getBadgeClass(projectType) {
+        switch (projectType) {
+            case 'react':
+                return 'project-card-badge-container__react';
+            case 'angular':
+                return 'project-card-badge-container__angular';
+            case 'web_design':
+            default:
+                return '';
+        }
+    }
 }
 
 function createElement(tag, { content, classList, attrs } = {}) {
-    if(!tag || typeof tag !== 'string') {
+    if (!tag || typeof tag !== 'string') {
         return null;
     }
     const element = document.createElement(tag);
     if (content) {
-        if(Array.isArray(content)) {
+        if (Array.isArray(content)) {
             element.append(...content);
-        }
-        else {
+        } else {
             element.append(content);
         }
     }
     if (classList) {
         if (Array.isArray(classList)) {
-            element.classList.add(...classList);
+            element.classList.add(...classList.filter((classItem) => !!classItem));
         } else if (typeof classList === 'string') {
             element.classList.add(classList);
         }
@@ -99,7 +148,7 @@ function capitalize(text) {
     if (typeof text !== 'string') {
         return '';
     }
-    if(text.length === 1) {
+    if (text.length === 1) {
         return text;
     }
     return text[0].toUpperCase() + text.slice(1);
