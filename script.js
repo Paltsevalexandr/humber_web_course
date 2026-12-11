@@ -39,22 +39,22 @@
 //     ]
 // };
 
-
 displayProjects();
 
 async function displayProjects() {
-    const data = []; //await getProjectsData();
+    const data = await getProjectsData();
     if (data) {
         renderProjectCards(data.projects);
     }
     addSearchListener();
 
     async function getProjectsData() {
+        // mock server endpoints
         // https://www.npoint.io/docs/9c4941013c51e080ac92
         // https://api.npoint.io/9c4941013c51e080ac92
         // https://dummyjson.com/c/c510-3610-4ee1-8e7e
         try {
-            const result = await fetch("https://api.npoint.io/9c4941013c51e080ac92");
+            const result = await fetch('https://api.npoint.io/9c4941013c51e080ac92');
             if (!result.ok) {
                 return null;
             }
@@ -62,8 +62,7 @@ async function displayProjects() {
             if (data) {
                 return data;
             }
-        }
-        catch (error) {
+        } catch (error) {
             console.log(error);
             return null;
         }
@@ -75,8 +74,10 @@ async function displayProjects() {
             searchInput.addEventListener('input', (e) => {
                 const query = e.target.value;
                 renderProjectCards(
-                    data.projects.filter((project) =>
-                        project?.title.toLowerCase().includes(query.toLowerCase()) || project?.description.toLowerCase().includes(query.toLowerCase())
+                    data.projects.filter(
+                        (project) =>
+                            project?.title.toLowerCase().includes(query.toLowerCase()) ||
+                            project?.description.toLowerCase().includes(query.toLowerCase())
                     )
                 );
             });
@@ -85,12 +86,12 @@ async function displayProjects() {
 
     function renderProjectCards(projectsData) {
         const projectsContainer = document.querySelector('.projects');
-        if(!projectsContainer) {
+        if (!projectsContainer) {
             return;
         }
-        projectsContainer.innerHTML = "";
-        if(!projectsData || !projectsData.length) {
-            projectsContainer.append(createElement('p', { content: "There are no project found" }));
+        projectsContainer.innerHTML = '';
+        if (!projectsData || !projectsData.length) {
+            projectsContainer.append(createElement('p', { content: 'There are no project found' }));
             return;
         }
         projectsData.forEach((project) => {
@@ -199,5 +200,3 @@ async function displayProjects() {
         return text[0].toUpperCase() + text.slice(1);
     }
 }
-
-
